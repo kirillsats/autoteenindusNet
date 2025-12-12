@@ -1,0 +1,48 @@
+﻿@model IEnumerable<AutoteenindusNet.Models.Service>
+
+@{
+    ViewData["Title"] = "Teenused";
+    bool isAdmin = ViewBag.IsAdmin == true;
+}
+
+<h2>Teenused</h2>
+
+@if (isAdmin)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Lisa teenus</a>
+    </p>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nimi</th>
+            <th>Hind (€)</th>
+            <th>Kestvus (min)</th>
+            <th>Kirjeldus</th>
+            @if (isAdmin)
+            {
+                <th>Toimingud</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.Name</td>
+                <td>@s.Price.ToString("0.00")</td>
+                <td>@s.DurationMinutes</td>
+                <td>@s.Description</td>
+                @if (isAdmin)
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@s.Id">Muuda</a> |
+                        <a asp-action="Delete" asp-route-id="@s.Id">Kustuta</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

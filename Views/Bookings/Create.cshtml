@@ -1,0 +1,47 @@
+﻿@model AutoteenindusNet.Models.Booking
+@using AutoteenindusNet.Models
+
+@{
+    ViewData["Title"] = "Lisa broneering";
+    var services = ViewBag.Services as List<Service> ?? new List<Service>();
+}
+
+<h2>Lisa broneering</h2>
+
+<form asp-action="Create" method="post" class="card p-3">
+    <div class="mb-3">
+        <label class="form-label">Kuupäev</label>
+        <input asp-for="Date" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kellaaeg</label>
+        <input asp-for="Time" type="time" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Nimi</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Telefon</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Teenus</label>
+        <select asp-for="ServiceId" class="form-select"
+                asp-items="@(new SelectList(services, "Id", "Name"))">
+            <option value="">-- vali teenus --</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Autonumber</label>
+        <input asp-for="CarNumber" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvesta</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Tagasi</a>
+</form>

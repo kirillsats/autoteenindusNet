@@ -1,0 +1,37 @@
+﻿@model AutoteenindusNet.Models.Booking
+
+@{
+    ViewData["Title"] = "Kustuta broneering";
+}
+
+<h2>Kustuta broneering</h2>
+
+<div class="alert alert-warning">
+    Kas oled kindel, et soovid selle broneeringu kustutada?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-2">Kuupäev</dt>
+    <dd class="col-sm-10">@Model.Date</dd>
+
+    <dt class="col-sm-2">Kellaaeg</dt>
+    <dd class="col-sm-10">@Model.Time</dd>
+
+    <dt class="col-sm-2">Nimi</dt>
+    <dd class="col-sm-10">@Model.CustomerName</dd>
+
+    <dt class="col-sm-2">Telefon</dt>
+    <dd class="col-sm-10">@Model.Phone</dd>
+
+    <dt class="col-sm-2">Teenus</dt>
+    <dd class="col-sm-10">@Model.Service?.Name</dd>
+
+    <dt class="col-sm-2">Autonumber</dt>
+    <dd class="col-sm-10">@Model.CarNumber</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Jah, kustuta</button>
+    <a asp-action="Index" class="btn btn-secondary ms-2">Tagasi</a>
+</form>
